@@ -19,7 +19,7 @@
  "design_B_budget": 31600,
  "n_runs": 110,
  "approvals": [],
- "registration": null,
+ "registration": "osf.io/rfg5m",
  "environment": {
   "lockfile": "/content/rwmo/uv.lock",
   "lockfile_sha256": "0ea3086b8b34cc16edcaafb9eda7c78c07389190bf2f03d981b8eb8c75d08c5c",
