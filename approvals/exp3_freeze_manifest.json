@@ -43,6 +43,11 @@
   "mode": "confirmatory",
   "registration": "osf.io/rfg5m",
   "signoff_date": "",
-  "signoffs": {},
+  "signoff_dates": {
+    "paper_lead": "2026-12-03"
+  },
+  "signoffs": {
+    "paper_lead": "Aryan Soni"
+  },
   "status": "DRAFT - unsigned"
 }

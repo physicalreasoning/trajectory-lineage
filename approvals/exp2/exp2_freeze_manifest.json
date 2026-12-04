@@ -18,7 +18,13 @@
  },
  "design_B_budget": 31600,
  "n_runs": 110,
- "approvals": [],
+ "approvals": [
+  {
+   "role": "paper_lead",
+   "name": "Aryan Soni",
+   "date": "2026-12-03"
+  }
+ ],
  "registration": "osf.io/rfg5m",
  "environment": {
   "lockfile": "/content/rwmo/uv.lock",
