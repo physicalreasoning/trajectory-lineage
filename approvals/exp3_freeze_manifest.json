@@ -42,12 +42,14 @@
   ],
   "mode": "confirmatory",
   "registration": "osf.io/rfg5m",
-  "signoff_date": "",
+  "signoff_date": "2026-12-05",
   "signoff_dates": {
-    "paper_lead": "2026-12-03"
+    "paper_lead": "2026-12-03",
+    "stats_check": "2026-12-05"
   },
   "signoffs": {
-    "paper_lead": "Aryan Soni"
+    "paper_lead": "Aryan Soni",
+    "stats_check": "Joey Mach"
   },
-  "status": "DRAFT - unsigned"
+  "status": "signed"
 }

@@ -23,6 +23,11 @@
    "role": "paper_lead",
    "name": "Aryan Soni",
    "date": "2026-12-03"
+  },
+  {
+   "role": "stats_check",
+   "name": "Joey Mach",
+   "date": "2026-12-05"
   }
  ],
  "registration": "osf.io/rfg5m",
@@ -47,6 +52,6 @@
   "commit": "ed416e15ab9e4fd7c7b9ba4c51bdb343b4a28ce5",
   "wm_py_sha256": "fa3e10110caebf503d6bb29a2499053e57048efa6ae13639279476306e479cb8"
  },
- "status": "DRAFT - unsigned",
+ "status": "signed",
  "statement": "Training runs start only after this manifest is signed and the registration is submitted. No hypothesis, margin, weight, support, or selection changes afterwards."
 }
