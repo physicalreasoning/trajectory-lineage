@@ -143,6 +143,50 @@ PYTHONPATH=src .venv-detectors/bin/python scripts/detector_benchmark.py
 
 The registered configuration is `experiments/detector_benchmark_v4.json`; outputs are `results/detector_benchmark_v4.json` and per-query scores `results/detector_benchmark_v4_scores.json.gz` (about 75 minutes on Apple MPS). Then run `uv run python scripts/analyze_detectors.py` for per-transformation rates, family-bootstrap intervals, the copy-control gate, and hard-constrained recall. Use `--scale 0.03` for a two-minute smoke run.
 
+## 2D Duplicate-Detector Audit (Experiment 3)
+
+Calibration environment (NVIDIA GeForce RTX 3050 Laptop GPU, Python 3.11.9):
+
+- `torch==2.6.0+cu124`
+- `torchvision==0.21.0+cu124`
+- `scipy==1.17.1`
+- `pillow==13.0.0`
+
+Commands (`scripts/detector_audit_2d.py` and `scripts/detector_filtering_2d.py`):
+
+```bash
+# 1. Generate split manifests (states and seeds only; no test rendering)
+PYTHONPATH=src python scripts/detector_audit_2d.py splits \
+  --config experiments/detector_audit_2d.json --out-dir results/detector_audit_2d
+
+# 2. Run calibration split once (extract, score, calibrate)
+PYTHONPATH=src python scripts/detector_audit_2d.py extract \
+  --config experiments/detector_audit_2d.json --split calibration \
+  --manifest results/detector_audit_2d/manifest_calibration.json --cache-dir <cache_dir> --chunk 64
+PYTHONPATH=src python scripts/detector_audit_2d.py score \
+  --config experiments/detector_audit_2d.json --split calibration \
+  --manifest results/detector_audit_2d/manifest_calibration.json --cache-dir <cache_dir> \
+  --out results/detector_audit_2d/scores_calibration.json.gz
+PYTHONPATH=src python scripts/detector_audit_2d.py calibrate \
+  --config experiments/detector_audit_2d.json \
+  --manifest results/detector_audit_2d/manifest_calibration.json \
+  --calibration-scores results/detector_audit_2d/scores_calibration.json.gz \
+  --out results/detector_audit_2d/thresholds.json
+
+# 3. Analyze (statistics reviewer, after authorized test scoring from exp3-detector-freeze-*)
+PYTHONPATH=src python scripts/detector_audit_2d.py analyze \
+  --calibration-scores results/detector_audit_2d/scores_calibration.json.gz \
+  --test-scores <path/to/SEALED_exp3_detectors/scores_test.json.gz> \
+  --thresholds results/detector_audit_2d/thresholds.json \
+  --out <path/to/exp3_detector_analysis.json>
+
+# 4. Descriptive filtering analysis H3.6 (statistics reviewer)
+PYTHONPATH=src python scripts/detector_filtering_2d.py \
+  --records <path/to/main_raw.json> \
+  --thresholds results/detector_audit_2d/thresholds.json \
+  --out <path/to/exp3_filtering_analysis.json>
+```
+
 ## Detector Smoke
 
 ```bash

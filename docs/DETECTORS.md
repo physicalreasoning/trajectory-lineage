@@ -53,6 +53,16 @@ A detector’s results support conclusions about trajectory reuse only if it pas
 
 `experiments/detector_benchmark_v4_ofs.json` scores OFS-k (Chen et al., 2024) on the identical v4 clips: RAFT flow for every consecutive frame pair, per-cell cosine between time-aligned flows, maximum over k-frame windows (k = 3 primary; 5 and 10 reported). Adaptations: flow at 128 px pooled to a 16 × 16 grid; natural-motion filtering omitted because the scenes contain no panning or static frames. It fails the copy gate (AUROC 0.57) despite ranking the true source first for 51–67% of copies, and recalls 3.5% of same-trajectory rerenders at 1%.
 
+## 2D Duplicate-Detector Audit (`experiments/detector_audit_2d.json`)
+
+The registered Experiment 3 audit adapts the benchmark to 2D elastic disk collisions (`docs/registration/registration_core_v3.4.pdf`, section F; `protocol_v3.4.md`, section 3.7).
+
+- **Splits**: `calibration` (seed `2026122511`), `test` (seed `2026122512`), and a small `dev` split (seed `2026122513`, tests only). Each calibration and test split has a 500-event gallery, 500 background clips, 200 source trajectories under 8 transformations, 600 ordinary independent events, and 200 close independent events drawn from the 2D arm-D distance band (`[0.25, 0.50]` of nearest other-gallery distance, box multiplier `2.5`). Manifests store states and seeds only.
+- **Detectors**: exact hash (`exact_hash`), SSCD (`sscd_aligned_norm`), DINOv2 ViT-S/14 (`dinov2_aligned_norm`), OFS-3 on RAFT-small flow (`ofs_3`, adaptation without natural-motion filtering), pixel-based object-track matching (`object_track`, mirror and ±3-frame shift search with global identity permutation), and privileged state distance (`state_distance`, reference only). Pretrained weight files are pinned by SHA-256 and verified before loading.
+- **Thresholds and copy gate**: 1% and 5% false-removal thresholds use `numpy.quantile(scores, 1 - alpha, method="higher")` on pooled calibration ordinary negatives (`600 x 8 = 4,800` scores), with strict `>` removal (ties kept). The copy gate requires AUROC ≥ 0.95 and recall ≥ 0.80 at 5% false removal on calibration `copy_reencode`. Frozen thresholds are saved to `results/detector_audit_2d/thresholds.json` with SHA-256 bindings to the config, calibration manifest, calibration scores, and code files.
+- **Test-split guard**: `scripts/detector_audit_2d.py` refuses `--split test` without the filed `amendments/nov20_exp3.md` and its SHA-256, the frozen `thresholds.json` and its SHA-256, a clean checkout tagged `exp3-detector-freeze-*`, and an output path inside a `SEALED_*` folder.
+- **Inference and filtering**: `analyze` runs a paired 10,000-draw family bootstrap (seed `2026122520`, re-estimating thresholds in every draw) and one Holm family at familywise one-sided 0.05 for H3.3 to H3.5 (any detector failing the copy gate enters its dependent predictions with `p = 1`). `scripts/detector_filtering_2d.py` implements the descriptive H3.6 filtering analysis (500-query mixture, 10% reuse, frozen 5% threshold, 90% independent-retention floor, 1,000 matched random masks).
+
 ## Planned Next
 
 - Faithful reimplementations of published GSSCD/VSSCD and the VSC 2022 temporal matcher; full-resolution OFS-k.
