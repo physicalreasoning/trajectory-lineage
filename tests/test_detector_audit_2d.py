@@ -8,7 +8,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from trajectory_lineage.detector_audit import (
+pytest.importorskip("torch")
+pytest.importorskip("scipy")
+pytest.importorskip("PIL")
+
+from trajectory_lineage.detector_audit import (  # noqa: E402
     PRIMARY_DETECTORS,
     TRANSFORMS,
     analyze_detector_audit,

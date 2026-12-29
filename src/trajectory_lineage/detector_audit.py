@@ -983,7 +983,7 @@ def calibrate_scores(
 
     return {
         "schema": "exp3_detector_audit_2d_thresholds_v1",
-        "config_path": str(config_path),
+        "config_path": config_path.as_posix(),
         "config_sha256": sha256_file(config_path),
         "calibration_manifest_sha256": sha256_file(manifest_path),
         "calibration_scores_sha256": sha256_file(cal_scores_path),
@@ -1131,9 +1131,7 @@ def analyze_detector_audit(
         if (gate_ok["object_track"] and gate_ok["ofs_3"])
         else 1.0
     )
-    p_h35 = (
-        p_null(track_close_pooled <= track_ord_pooled) if gate_ok["object_track"] else 1.0
-    )
+    p_h35 = p_null(track_close_pooled <= track_ord_pooled) if gate_ok["object_track"] else 1.0
 
     p_values = {"H3.3": p_h33, "H3.4": p_h34, "H3.5": p_h35}
     holm_decisions = holm_adjust(p_values, alpha_holm)

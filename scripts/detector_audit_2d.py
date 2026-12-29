@@ -106,7 +106,9 @@ def cmd_splits(args: argparse.Namespace) -> None:
         print(f"building split={split_name}...", flush=True)
         path = args.out_dir / f"manifest_{split_name}.json"
         manifest = build_split_manifest(config, split_name)
-        path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        path.write_text(
+            json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+        )
         digest = sha256_file(path)
         summary[split_name] = digest
         print(f"wrote {path} SHA-256={digest}", flush=True)
@@ -188,7 +190,7 @@ def cmd_extract(args: argparse.Namespace) -> None:
             )
     if auth is not None:
         (args.cache_dir / "authorization.json").write_text(
-            json.dumps(auth, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            json.dumps(auth, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
         )
     print(f"extract done in {time.perf_counter() - started:.1f}s", flush=True)
 
@@ -302,7 +304,9 @@ def cmd_calibrate(args: argparse.Namespace) -> None:
         repo_root=REPO_ROOT,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    args.out.write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    )
     print(f"wrote {args.out} SHA-256={sha256_file(args.out)}", flush=True)
     print(json.dumps(result["copy_gate"], indent=2))
 
@@ -324,7 +328,9 @@ def cmd_analyze(args: argparse.Namespace) -> None:
         seed=args.seed,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    args.out.write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    )
     print(f"wrote {args.out} SHA-256={sha256_file(args.out)}", flush=True)
 
 

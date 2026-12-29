@@ -6,6 +6,11 @@ import importlib.util
 from pathlib import Path
 
 import numpy as np
+import pytest
+
+pytest.importorskip("torch")
+pytest.importorskip("scipy")
+pytest.importorskip("PIL")
 
 SCRIPT_PATH = Path(__file__).resolve().parent.parent / "scripts" / "detector_filtering_2d.py"
 _SPEC = importlib.util.spec_from_file_location("detector_filtering_2d", SCRIPT_PATH)
