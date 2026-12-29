@@ -1,0 +1,27 @@
+{
+  "name": "detector_filtering_2d",
+  "status": "descriptive_h3_6",
+  "main_config": "experiments/exposure2d_confirmation.json",
+  "prevalence": 0.10,
+  "mixture_queries": 500,
+  "mixture_source_queries": 50,
+  "mixture_independent_queries": 450,
+  "random_masks": 1000,
+  "operating_point": 0.05,
+  "min_independent_retention": 0.90,
+  "seed": 2026122530,
+  "detectors": [
+    "sscd_aligned_norm",
+    "dinov2_aligned_norm",
+    "ofs_3",
+    "object_track",
+    "state_distance"
+  ],
+  "render": {
+    "image_size": 224,
+    "clip_frames": 24,
+    "time_shift_frames": 3,
+    "learned_frame_indices": [0, 3, 6, 9, 12, 15, 18, 21],
+    "background_top_k": 10
+  }
+}

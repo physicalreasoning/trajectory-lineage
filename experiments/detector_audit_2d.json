@@ -1,0 +1,95 @@
+{
+  "name": "detector_audit_2d",
+  "status": "registered_pre_test",
+  "purpose": "2D duplicate-detector audit for Experiment 3 (H3.3-H3.5; filtering H3.6 descriptive). Implements core v3.4 section F, protocol v3.4 section 3.7, and amendments/nov20_exp3.md (PR #29).",
+  "splits": {
+    "calibration": 2026122511,
+    "test": 2026122512,
+    "dev": 2026122513
+  },
+  "dev_counts": {
+    "gallery_trajectories": 20,
+    "positive_queries": 8,
+    "hard_negative_queries": 8,
+    "easy_negative_queries": 24,
+    "background_clips": 20
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 2026122520,
+    "alpha_holm_one_sided": 0.05
+  },
+  "gallery_trajectories": 500,
+  "positive_queries": 200,
+  "hard_negative_queries": 200,
+  "easy_negative_queries": 600,
+  "background_clips": 500,
+  "background_top_k": 10,
+  "clip_frames": 24,
+  "simulated_frames": 27,
+  "time_shift_frames": 3,
+  "frame_dt": 0.04,
+  "image_size": 224,
+  "learned_frame_indices": [0, 3, 6, 9, 12, 15, 18, 21],
+  "hard_negative_band": {
+    "construction": "independent event conditioned on RMS state distance in [0.25, 0.50] x the target's nearest other-gallery distance (2D sensitivity-scaled box, multiplier 2.5)",
+    "low_fraction": 0.25,
+    "high_fraction": 0.50,
+    "box_multiplier": 2.5
+  },
+  "transforms": [
+    "copy_reencode",
+    "appearance",
+    "texture",
+    "compression",
+    "crop",
+    "mirror",
+    "time_shift",
+    "distractor"
+  ],
+  "detectors": {
+    "exact_hash": "SHA-256 of contiguous clip bytes",
+    "sscd_aligned_norm": "SSCD sscd_disc_mixup on 8 sampled frames at 224 px, time-aligned cosine mean minus top-10 background similarity",
+    "dinov2_aligned_norm": "DINOv2 ViT-S/14 CLS embeddings on 8 sampled frames at 224 px, time-aligned cosine mean minus top-10 background similarity",
+    "ofs_3": "RAFT-small optical flow at 128 px pooled to 16x16 unit vectors, max over 3-frame windows of mean per-cell cosine (no natural-motion filtering; adaptation of Chen et al., 2024)",
+    "object_track": "Pixel-based temporal-median foreground disk-center tracks, best negative RMS over mirror, shift in [-3, +3], and global identity permutation",
+    "state_distance": "Privileged simulator state-distance reference only"
+  },
+  "object_track": {
+    "diff_threshold": 20.0,
+    "min_area": 40,
+    "max_link_dist": 0.16,
+    "max_tracks": 3,
+    "min_joint_frames": 12,
+    "max_shift_frames": 3
+  },
+  "operating_points": [0.01, 0.05],
+  "design_choices": {
+    "primary_sscd_variant": "sscd_aligned_norm",
+    "primary_dinov2_variant": "dinov2_aligned_norm",
+    "h3_5_transforms": "pooled over all 8 transformations",
+    "thresholds_pooling": "pooled over all 8 transformations on calibration ordinary negatives (600 x 8 = 4,800 scores)",
+    "clip_resolution_and_length": "224 px, 24 frames"
+  },
+  "copy_gate": {
+    "min_auroc": 0.95,
+    "min_recall_at_5pct": 0.80
+  },
+  "model_pins": {
+    "sscd": {
+      "name": "sscd_disc_mixup",
+      "url": "https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_mixup.torchscript.pt",
+      "sha256": "9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56"
+    },
+    "dinov2_vits14": {
+      "name": "facebookresearch/dinov2 dinov2_vits14",
+      "url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth",
+      "sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+    },
+    "raft_small": {
+      "name": "torchvision Raft_Small_Weights.C_T_V2",
+      "url": "https://download.pytorch.org/models/raft_small_C_T_V2-01064c6d.pth",
+      "sha256": "01064c6dba73b0fc9fc8edf772248560a00a3acfd62ac6677e9eeebad9680e27"
+    }
+  }
+}

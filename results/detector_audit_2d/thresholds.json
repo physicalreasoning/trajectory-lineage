@@ -1,0 +1,129 @@
+{
+  "calibration_manifest_sha256": "5b40c5d4c23796e4af6b895765e91abfb60e60934b7267eae85405043691ead7",
+  "calibration_scores_sha256": "cd6639caa7ef969c64b5744ab0f9bdcae9b0d8b3e45432d0345aae86728d0f4a",
+  "code_sha256": {
+    "scripts/detector_audit_2d.py": "555ff6173ee81dcec86f77dd86d6decd758d6a53ffa47954fbb0acce06047ccf",
+    "src/trajectory_lineage/detector_audit.py": "10dded743b723de112334e6477a9ade62501fa9b9f8f7cfb6ec29338a36e7932",
+    "src/trajectory_lineage/exposure.py": "a7a77dfca244d5445ae7ca9ef0b8dfaabdb62bbce889f57cf05f0ff8f5a656d8",
+    "src/trajectory_lineage/simulator.py": "2e2fa08c12d9f68e6422fca1376d5a446c161194b537e8c5a60e2a94bdb9e77a",
+    "src/trajectory_lineage/simulator2d.py": "6244a9793fb33c9f3c5515d4ece44a9e4cac0848c548e85f9340bc69ddd7ebab"
+  },
+  "config_path": "experiments\\detector_audit_2d.json",
+  "config_sha256": "f379025423ba51a90c15869bfdaf8e3f352cdafab3489f4f5b024eb35fc2a406",
+  "copy_gate": {
+    "dinov2_aligned_norm": {
+      "copy_auroc": 0.8438166666666667,
+      "copy_easy_false_removal_at_5pct": 0.06833333333333333,
+      "copy_recall_at_5pct": 0.57,
+      "passed": false
+    },
+    "exact_hash": {
+      "copy_auroc": 0.5,
+      "copy_easy_false_removal_at_5pct": 0.0,
+      "copy_recall_at_5pct": 0.0,
+      "passed": false
+    },
+    "object_track": {
+      "copy_auroc": 1.0,
+      "copy_easy_false_removal_at_5pct": 0.05333333333333334,
+      "copy_recall_at_5pct": 1.0,
+      "passed": true
+    },
+    "ofs_3": {
+      "copy_auroc": 0.5881416666666667,
+      "copy_easy_false_removal_at_5pct": 0.02,
+      "copy_recall_at_5pct": 0.14,
+      "passed": false
+    },
+    "sscd_aligned_norm": {
+      "copy_auroc": 0.9981083333333334,
+      "copy_easy_false_removal_at_5pct": 0.05,
+      "copy_recall_at_5pct": 0.995,
+      "passed": true
+    },
+    "state_distance": {
+      "copy_auroc": 1.0,
+      "copy_easy_false_removal_at_5pct": 0.04833333333333333,
+      "copy_recall_at_5pct": 1.0,
+      "passed": true
+    }
+  },
+  "extraction_failures": {
+    "gallery_failed": 0,
+    "gallery_total": 500,
+    "queries": {
+      "appearance": {
+        "easy": 0,
+        "hard": 0,
+        "positive": 0
+      },
+      "compression": {
+        "easy": 0,
+        "hard": 0,
+        "positive": 0
+      },
+      "copy_reencode": {
+        "easy": 0,
+        "hard": 0,
+        "positive": 0
+      },
+      "crop": {
+        "easy": 0,
+        "hard": 0,
+        "positive": 0
+      },
+      "distractor": {
+        "easy": 0,
+        "hard": 0,
+        "positive": 0
+      },
+      "mirror": {
+        "easy": 0,
+        "hard": 0,
+        "positive": 0
+      },
+      "texture": {
+        "easy": 4,
+        "hard": 2,
+        "positive": 1
+      },
+      "time_shift": {
+        "easy": 0,
+        "hard": 0,
+        "positive": 0
+      }
+    }
+  },
+  "operating_points": [
+    0.01,
+    0.05
+  ],
+  "quantile_rule": "numpy.quantile(finite(pooled_calibration_ordinary), 1 - alpha, method=\"higher\"); strict > removal (ties kept)",
+  "schema": "exp3_detector_audit_2d_thresholds_v1",
+  "thresholds": {
+    "dinov2_aligned_norm": {
+      "0.01": 0.014845550060272217,
+      "0.05": 0.010643541812896729
+    },
+    "exact_hash": {
+      "0.01": 0.0,
+      "0.05": 0.0
+    },
+    "object_track": {
+      "0.01": -0.016118309533853046,
+      "0.05": -0.020174358641383158
+    },
+    "ofs_3": {
+      "0.01": 0.9705708026885986,
+      "0.05": 0.9600444436073303
+    },
+    "sscd_aligned_norm": {
+      "0.01": 0.04463738203048706,
+      "0.05": 0.034103453159332275
+    },
+    "state_distance": {
+      "0.01": -0.01852462384496916,
+      "0.05": -0.02507891567676744
+    }
+  }
+}
